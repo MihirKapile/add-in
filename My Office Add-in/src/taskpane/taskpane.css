@@ -1,0 +1,254 @@
+body {
+    font-family: sans-serif;
+    margin: 20px;
+}
+
+#container {
+    max-width: 600px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    color: #3e8e41;
+}
+
+section {
+    margin-bottom: 30px;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+h2 {
+    color: #4B0082;
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+select,
+textarea,
+button {
+    width: calc(100% - 10px);
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+textarea {
+    min-height: 80px;
+}
+
+button {
+    background-color: #3e8e41;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #2d6a31;
+}
+
+button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.status {
+    margin-top: 10px;
+    padding: 8px;
+    border-radius: 3px;
+    font-style: italic;
+}
+
+.status.loading {
+    background-color: #e0f7fa;
+    color: #00acc1;
+}
+
+.status.success {
+    background-color: #e8f5e9;
+    color: #388e3c;
+}
+
+.status.error {
+    background-color: #ffebee;
+    color: #d32f2f;
+}
+
+.markdown-output {
+    margin-top: 10px;
+    padding: 10px;
+    border: 1px solid #eee;
+    border-radius: 3px;
+    background-color: #f9f9f9;
+    font-family: sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+    white-space: pre-wrap;
+}
+
+.markdown-output h2 {
+    color: #4B0082;
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+}
+
+.markdown-output h3 {
+    color: #3e8e41;
+    margin-top: 1.2em;
+    margin-bottom: 0.3em;
+}
+
+.markdown-output ul {
+    list-style-type: disc;
+    margin-left: 20px;
+    margin-bottom: 0.8em;
+}
+
+.markdown-output li {
+    margin-bottom: 0.3em;
+}
+
+.markdown-output strong {
+    font-weight: bold;
+}
+
+#analysis-results p,
+#comparison-results p,
+.markdown-output p {
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+}
+
+#analysis-results,
+#comparison-results {
+    margin-top: 20px;
+    padding: 10px;
+    border: 1px solid #eee;
+    border-radius: 3px;
+    background-color: #f9f9f9;
+    white-space: pre-wrap;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+#analysis-results h3,
+#comparison-results h3 {
+    margin-top: 0;
+    color: #4B0082;
+}
+
+.analysis-tabs {
+    display: flex;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 10px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+}
+
+.analysis-tab {
+    padding: 6px 12px;
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+    border-bottom: 2px solid transparent;
+    font-weight: bold;
+    color: #333;
+    white-space: nowrap;
+    flex-shrink: 1;
+    flex-grow: 0;
+    font-size: 14px;
+}
+
+.analysis-tab.active {
+    border-bottom: 2px solid #3e8e41; 
+    color: #3e8e41;
+}
+
+.analysis-tab-content {
+    display: none;
+    padding: 15px 0;
+}
+
+.analysis-tab-content.active {
+    display: block;
+}
+
+#custom-query-container {
+    margin-top: 10px;
+}
+
+.clause-comparison-item {
+    margin-bottom: 20px;
+    padding: 10px;
+    border: 1px solid #eee;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+.clause-comparison-item h4 {
+    margin-top: 0;
+    color: #333;
+}
+
+.status-compliant {
+    color: green;
+    font-weight: bold;
+}
+
+.status-non-compliant {
+    color: orange;
+    font-weight: bold;
+}
+
+.status-missing {
+    color: red;
+    font-weight: bold;
+}
+
+.redlined-added {
+    background-color: #ffe0e0;
+    color: #cc0000;
+    text-decoration: none;
+}
+
+.redlined-removed {
+    text-decoration: line-through;
+    color: #888;
+}
+
+.status {
+    padding: 8px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.status.loading {
+    background-color: #e0f7fa;
+    color: #007bff;
+}
+
+.status.success {
+    background-color: #e6ffe6;
+    color: #28a745;
+}
+
+.status.error {
+    background-color: #ffe6e6;
+    color: #dc3545;
+}

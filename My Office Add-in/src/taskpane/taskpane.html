@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Legal Analysis</title>
+
+    <script type="text/javascript" src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+
+    <link rel="stylesheet" href="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-core/11.1.0/css/fabric.min.css"/>
+
+    <link href="taskpane.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        .analysis-tabs {
+            display: flex;
+            border-bottom: 1px solid #ccc;
+            margin-bottom: 10px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .analysis-tab {
+            padding: 6px 12px;
+            cursor: pointer;
+            border: none;
+            background-color: transparent;
+            border-bottom: 2px solid transparent;
+            font-weight: bold;
+            color: #333;
+            white-space: nowrap;
+            flex-shrink: 1;
+            flex-grow: 0;
+            font-size: 14px;
+        }
+
+        .analysis-tab.active {
+            border-bottom: 2px solid #3e8e41;
+            color: #3e8e41;
+        }
+
+        .analysis-tab-content {
+            display: none;
+            padding: 15px 0;
+        }
+
+        .analysis-tab-content.active {
+            display: block;
+        }
+
+        #custom-query-container {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="container">
+        <header>
+            <h1>AI Legal Analysis</h1>
+        </header>
+        <section id="upload-section">
+            <h2>Analyze Document</h2>
+            <div class="analysis-tabs">
+                <button class="analysis-tab active" data-tab="summarize">Summarize</button>
+                <button class="analysis-tab" data-tab="compare">Playbook Comparison</button>
+                <button class="analysis-tab" data-tab="contract-review">Contract Overview</button>
+                <button class="analysis-tab" data-tab="risk-assessment">Risk Assessment</button>
+                <button class="analysis-tab" data-tab="compliance-check">Compliance Check</button>
+                <button class="analysis-tab" data-tab="legal-research">Legal Research</button>
+                <button class="analysis-tab" data-tab="custom-query">Custom Query</button>
+            </div>
+
+            <div id="summarize-content" class="analysis-tab-content active">
+                <p>Generate a concise summary of the key information in the document.</p>
+            </div>
+
+            <div id="compare-content" class="analysis-tab-content">
+                <p>Compare the document with a legal playbook to find any discrepancies or differences.</p>
+            </div>
+
+            <div id="contract-review-content" class="analysis-tab-content">
+                <p>Initiate a Overview focused on key terms, clauses, obligations, and risks within the document.</p>
+            </div>
+
+            <div id="risk-assessment-content" class="analysis-tab-content">
+                <p>Identify potential legal and commercial risks present within the document.</p>
+            </div>
+
+            <div id="compliance-check-content" class="analysis-tab-content">
+                <p>Evaluate the document for its compliance with relevant legal regulations.</p>
+            </div>
+
+            <div id="legal-research-content" class="analysis-tab-content">
+                <p>Conduct legal research based on the content of the document to find relevant cases, statutes, or precedents.</p>
+            </div>
+
+            <div id="custom-query-content" class="analysis-tab-content">
+                <p>Enter your specific legal question for a tailored analysis:</p>
+                <div id="custom-query-container">
+                    <textarea id="custom-query" placeholder="Enter your custom legal question"></textarea>
+                </div>
+            </div>
+
+
+            <button id="action-button">Analyze Document</button>
+            <div id="analysis-status" class="status"></div>
+            <div id="analysis-results"></div>
+            <div id="comparison-results"></div>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const analysisTabs = document.querySelectorAll('.analysis-tab');
+            const tabContents = document.querySelectorAll('.analysis-tab-content');
+
+            analysisTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const target = tab.dataset.tab;
+
+                    analysisTabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+
+                    tab.classList.add('active');
+                    document.getElementById(`${target}-content`).classList.add('active');
+                });
+            });
+
+            const defaultActiveTab = document.querySelector('.analysis-tab.active')?.dataset?.tab;
+            if (defaultActiveTab) {
+                document.getElementById(`${defaultActiveTab}-content`).classList.add('active');
+            }
+        });
+    </script>
+    <script src="taskpane.js"></script>
+    <script src="diff_match_patch.js"></script>
+</body>
+
+</html>
