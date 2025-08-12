@@ -34,17 +34,27 @@ AI Legal Assistant is a Microsoft Word add-in that brings powerful AI-driven con
    ```bash
    git clone https://github.com/yourusername/ai-legal-assistant-word-addin.git
    ```
-2. Install dependencies:
+2. Navigate to My Office Add-in Folder
+   ```bash
+   cd My Office Add-in
+   ```
+3. Install dependencies:
 
    ```bash
    npm install
    ```
-3. Start the add-in locally:
+4. Start the add-in locally:
 
    ```bash
    npm start
    ```
-4. Start the backend
+   
+5. In another Terminal :
+   Navigate to the Backend folder
+   ```bash
+   cd Backend
+   ```
+7. Start the backend
 
    ```bash
    python app.py
